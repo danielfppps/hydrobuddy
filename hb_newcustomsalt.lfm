@@ -359,18 +359,18 @@ object Form3: TForm3
     Text = '100'
   end
   object Label22: TLabel
-    Left = 160
+    Left = 24
     Height = 15
-    Top = 99
+    Top = 145
     Width = 79
     Caption = 'Density (g/mL)'
     ParentColor = False
     Visible = False
   end
   object Edit22: TEdit
-    Left = 247
+    Left = 110
     Height = 23
-    Top = 95
+    Top = 141
     Width = 72
     TabOrder = 21
     Text = '1.0'
