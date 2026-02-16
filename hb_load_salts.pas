@@ -121,7 +121,7 @@ begin
     PopupNotifier1.Text := 'Solid, composition is in %W/W' ;
 
     if MyDbf.FieldByName('IsLiquid').AsInteger = 1 then
-    PopupNotifier1.Text := 'Liquid, composition is in %W/V';
+    PopupNotifier1.Text := 'Liquid, composition is in %W/V, Density ' + MyDbf.FieldByName('Density').AsString + ' g/mL';
 
     PopupNotifier1.Text := PopupNotifier1.Text + LineEnding + ' Purity ' + FloattoStr(MyDbf.FieldByName('Purity').AsFloat*100) ;
     PopupNotifier1.Text := PopupNotifier1.Text + ' ' + '| N (NO3-)' + ' - ' + FloattoStr(MyDbf.FieldByName('N (NO3-)').AsFloat)  ;
@@ -210,7 +210,7 @@ for i := 0 to ListBox1.Items.Count - 1 do
     PopupNotifier1.Text := 'Solid, composition is in %W/W' ;
 
     if MyDbf.FieldByName('IsLiquid').AsInteger = 1 then
-    PopupNotifier1.Text := 'Liquid, composition is in %W/V';
+    PopupNotifier1.Text := 'Liquid, composition is in %W/V, Density ' + MyDbf.FieldByName('Density').AsString + ' g/mL';
 
     PopupNotifier1.Text := PopupNotifier1.Text + LineEnding + ' Purity ' + FloattoStr(MyDbf.FieldByName('Purity').AsFloat*100) ;
     PopupNotifier1.Text := PopupNotifier1.Text + ' ' + '| N (NO3-)' + ' - ' + FloattoStr(MyDbf.FieldByName('N (NO3-)').AsFloat)  ;
@@ -634,6 +634,14 @@ begin
 
    hb_newcustomsalt.Form3.Edit22.Visible := false ;
    hb_newcustomsalt.Form3.Label22.Visible := false ;
+   end;
+
+    if hb_newcustomsalt.Form3.Checkbox2.Checked then
+
+   begin
+
+   hb_newcustomsalt.Form3.Edit22.Visible := true ;
+   hb_newcustomsalt.Form3.Label22.Visible := true ;
    end;
 
   hb_newcustomsalt.Form3.Button1.Enabled := False ;

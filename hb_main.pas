@@ -2341,7 +2341,10 @@ if RadioButton13.Checked then
           StringGrid2.Cells[SOURCE_IDX,i+1] := (name_array[i][2]);
           if IsLiquid[0][i] = 0 then  StringGrid2.Cells[AMOUNT_IDX,i+1] := (FloatToStr(round2(solutions[i] * weight_factor+ preloaded_weight[i] * weight_factor, 3)) );
           if IsLiquid[0][i] = 1 then  StringGrid2.Cells[AMOUNT_IDX,i+1] := (FloatToStr(round2(solutions[i] + preloaded_weight[i], 3)) );
+          if IsLiquid[0][i] = 0 then
           StringGrid2.Cells[COST_IDX,i+1] := (FloatToStr(round2(0.001 * solutions[i] * cost[i]+ 0.001*preloaded_weight[i]* cost[i], 1)));
+          if IsLiquid[0][i] = 1 then
+          StringGrid2.Cells[COST_IDX,i+1] := (FloatToStr(round2(0.001 * solutions[i] * IsLiquid[1][i] * cost[i]+ 0.001*preloaded_weight[i]* IsLiquid[1][i] * cost[i], 1)));
 
           Label20.Caption := 'Values calculated for the preparation of ' +
             Edit18.Text + ' ' + volumeunit;
@@ -2362,7 +2365,10 @@ if RadioButton13.Checked then
           if IsLiquid[0][i] = 0 then StringGrid2.Cells[AMOUNT_IDX,i+1] :=(FloatToStr(round2(solutions[i] * StrtoFloat(Edit17.Text) * weight_factor +preloaded_weight[i]* weight_factor*StrtoFloat(Edit17.Text), 3)));
           if IsLiquid[0][i] = 1 then StringGrid2.Cells[AMOUNT_IDX,i+1] :=(FloatToStr(round2(solutions[i] * StrtoFloat(Edit17.Text) +preloaded_weight[i]*StrtoFloat(Edit17.Text), 3)));
 
+          if IsLiquid[0][i] = 0 then
           StringGrid2.Cells[COST_IDX,i+1] :=(FloatToStr(round2(0.001 * solutions[i] * cost[i] * StrtoFloat(Edit17.Text)+0.001*preloaded_weight[i] * cost[i]*StrtoFloat(Edit17.Text), 1)));
+          if IsLiquid[0][i] = 1 then
+          StringGrid2.Cells[COST_IDX,i+1] :=(FloatToStr(round2(0.001 * solutions[i] * IsLiquid[1][i] * cost[i] * StrtoFloat(Edit17.Text)+0.001*preloaded_weight[i] * IsLiquid[1][i] * cost[i]*StrtoFloat(Edit17.Text), 1)));
 
           Label20.Caption := 'Values calculated for the preparation of ' +
             Edit18.Text + ' ' + volumeunit + ' of A and ' + Edit18.Text + ' ' +
