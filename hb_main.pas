@@ -188,6 +188,7 @@ type
     procedure Button19Click(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure Button20Click(Sender: TObject);
+    procedure Button21Click(Sender: TObject);
     procedure Button22Click(Sender: TObject);
     procedure Button23Click(Sender: TObject);
     procedure Button24Click(Sender: TObject);
@@ -3423,6 +3424,13 @@ begin
 end;
 
 procedure TForm1.Button9Click(Sender: TObject);
+begin
+
+  hb_insprecision.Form7.Visible := True;
+
+end;
+
+procedure TForm1.Button21Click(Sender: TObject);
 begin
 
   hb_tissue_analysis.Form16.UpdateTissueList;
